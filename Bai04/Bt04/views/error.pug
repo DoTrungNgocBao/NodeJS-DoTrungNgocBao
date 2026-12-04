@@ -1,0 +1,23 @@
+extends layout.pug
+
+block content
+    .error-container
+        .panel.error-panel
+            .error-tag
+                span.error-dot
+                | SYSTEM ALERT
+
+            .error-symbol !
+
+            h1.error-code= status
+
+            h2 PHÁT HIỆN LỖI HỆ THỐNG
+
+            p.error-message= message
+
+            .terminal.error-terminal
+                p HTTP STATUS: #{status}
+                p REQUEST INTERRUPTED
+                p PLEASE TRY AGAIN
+
+            a.btn(href="/") ← QUAY VỀ HỆ THỐNG

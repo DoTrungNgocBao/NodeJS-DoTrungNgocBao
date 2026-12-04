@@ -1,0 +1,14 @@
+{
+  "name": "cyber-score",
+  "version": "1.0.0",
+  "description": "CYBER SCORE - He thong tinh diem hoc tap",
+  "main": "bai04.js",
+  "scripts": {
+    "start": "node bai04.js",
+    "dev": "node --watch bai04.js"
+  },
+  "dependencies": {
+    "express": "^5.3.0",
+    "pug": "^3.0.4"
+  }
+}

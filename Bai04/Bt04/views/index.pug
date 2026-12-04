@@ -1,0 +1,159 @@
+extends layout
+
+block content
+    .hero
+        .breadcrumb SYSTEM / GRADE CALCULATOR
+
+        .hero-tag
+            span.status-dot
+            |  ACADEMIC MODULE ACTIVE
+
+        h1
+            | HỆ THỐNG
+            br
+            span TÍNH ĐIỂM HỌC TẬP
+
+        p Phân tích điểm số và đánh giá kết quả học tập.
+
+    .weights
+        .weight-card
+            .weight-top
+                span.weight-icon ◈
+                span.weight-id MODULE_01
+            strong 20%
+            h3 THƯỜNG XUYÊN
+            p Continuous Assessment
+            .progress
+                .progress-fill(style="width:20%")
+
+        .weight-card
+            .weight-top
+                span.weight-icon ◉
+                span.weight-id MODULE_02
+            strong 30%
+            h3 GIỮA KỲ
+            p Midterm Examination
+            .progress
+                .progress-fill(style="width:30%")
+
+        .weight-card
+            .weight-top
+                span.weight-icon ◎
+                span.weight-id MODULE_03
+            strong 50%
+            h3 CUỐI KỲ
+            p Final Examination
+            .progress
+                .progress-fill(style="width:50%")
+
+    .main-grid
+        section.panel
+            .panel-header
+                span.panel-number 01
+                div
+                    h2 NHẬP DỮ LIỆU
+                    p STUDENT DATA INPUT
+
+            form(action="/calculate" method="POST" novalidate)
+                .form-group
+                    label(for="hoten") HỌ VÀ TÊN SINH VIÊN
+                    input#hoten(
+                        type="text"
+                        name="hoten"
+                        placeholder="Nhập họ và tên..."
+                        maxlength="100"
+                        required
+                    )
+
+                .form-group
+                    label(for="thuongxuyen") ĐIỂM THƯỜNG XUYÊN [20%]
+                    input#thuongxuyen(
+                        type="number"
+                        name="thuongxuyen"
+                        min="0"
+                        max="10"
+                        step="0.01"
+                        placeholder="0.00 - 10.00"
+                        required
+                    )
+
+                .form-group
+                    label(for="giuaky") ĐIỂM GIỮA KỲ [30%]
+                    input#giuaky(
+                        type="number"
+                        name="giuaky"
+                        min="0"
+                        max="10"
+                        step="0.01"
+                        placeholder="0.00 - 10.00"
+                        required
+                    )
+
+                .form-group
+                    label(for="cuoiky") ĐIỂM CUỐI KỲ [50%]
+                    input#cuoiky(
+                        type="number"
+                        name="cuoiky"
+                        min="0"
+                        max="10"
+                        step="0.01"
+                        placeholder="0.00 - 10.00"
+                        required
+                    )
+
+                .form-actions
+                    button.btn(type="submit") ⚡ PHÂN TÍCH ĐIỂM
+                    button.btn-secondary(type="reset") ↻ NHẬP LẠI
+
+        aside.sidebar
+            section.panel
+                .panel-header
+                    span.panel-number 02
+                    div
+                        h2 CÔNG THỨC
+                        p CALCULATION ENGINE
+
+                .formula
+                    p ĐIỂM TRUNG BÌNH
+                    strong TX × 0.2
+                    span +
+                    strong GK × 0.3
+                    span +
+                    strong CK × 0.5
+
+                .notice
+                    span ●
+                    |  Điểm hợp lệ từ 0 đến 10.
+
+            section.panel
+                .panel-header
+                    span.panel-number 03
+                    div
+                        h2 XẾP LOẠI
+                        p CLASSIFICATION SYSTEM
+
+                .rank-row
+                    span.rank-dot.green
+                    strong GIỎI
+                    span.rank-value 8 - 10
+
+                .rank-row
+                    span.rank-dot.blue
+                    strong KHÁ
+                    span.rank-value 6.5 - dưới 8
+
+                .rank-row
+                    span.rank-dot.yellow
+                    strong TRUNG BÌNH
+                    span.rank-value 5 - dưới 6.5
+
+                .rank-row
+                    span.rank-dot.red
+                    strong YẾU
+                    span.rank-value Dưới 5
+
+            .terminal
+                p > SYSTEM INITIALIZED
+                p > CALCULATION ENGINE READY
+                p > VALIDATION MODULE ACTIVE
+                p > WAITING FOR INPUT_

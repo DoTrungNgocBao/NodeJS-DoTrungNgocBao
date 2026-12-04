@@ -1,0 +1,118 @@
+extends layout
+
+block content
+    .hero
+        .breadcrumb SYSTEM / ANALYSIS RESULT
+
+        .hero-tag
+            span.status-dot
+            |  ANALYSIS COMPLETED
+
+        h1
+            | KẾT QUẢ
+            br
+            span PHÂN TÍCH ĐIỂM
+
+        p Hệ thống đã hoàn thành quá trình xử lý dữ liệu.
+
+    .result-grid
+        section.panel.result-panel
+            .panel-header
+                span.panel-number 01
+                div
+                    h2 TỔNG QUAN
+                    p PERFORMANCE OVERVIEW
+
+            .student-name
+                p STUDENT IDENTIFICATION
+                h2= hoten
+
+            .score-ring(style=`--score:${percent}%; --rank-color:${color}`)
+                .ring-inner
+                    span AVERAGE SCORE
+                    strong(style=`color:${color}`)= dtb
+                    small / 10 ĐIỂM
+
+            .classification
+                p XẾP LOẠI HỌC TẬP
+                .rank-badge(style=`color:${color}; border-color:${color}`)
+                    = loai.toUpperCase()
+
+            .success-message
+                span.status-dot
+                |  DỮ LIỆU HỢP LỆ
+
+        section.panel
+            .panel-header
+                span.panel-number 02
+                div
+                    h2 CHI TIẾT ĐIỂM
+                    p SCORE BREAKDOWN
+
+            .score-item
+                .score-item-header
+                    span THƯỜNG XUYÊN
+                    strong= tx + '/10'
+                .progress
+                    .progress-fill(style=`width:${tx * 10}%`)
+                p Trọng số: 20% | Đóng góp: #{diemTX}
+
+            .score-item
+                .score-item-header
+                    span GIỮA KỲ
+                    strong= gk + '/10'
+                .progress
+                    .progress-fill(style=`width:${gk * 10}%`)
+                p Trọng số: 30% | Đóng góp: #{diemGK}
+
+            .score-item
+                .score-item-header
+                    span CUỐI KỲ
+                    strong= ck + '/10'
+                .progress
+                    .progress-fill(style=`width:${ck * 10}%`)
+                p Trọng số: 50% | Đóng góp: #{diemCK}
+
+            .table-wrap
+                table
+                    thead
+                        tr
+                            th Thành phần
+                            th Điểm
+                            th Trọng số
+                            th Đóng góp
+
+                    tbody
+                        tr
+                            td Thường xuyên
+                            td= tx
+                            td 20%
+                            td= diemTX
+
+                        tr
+                            td Giữa kỳ
+                            td= gk
+                            td 30%
+                            td= diemGK
+
+                        tr
+                            td Cuối kỳ
+                            td= ck
+                            td 50%
+                            td= diemCK
+
+                        tr.total-row
+                            td Trung bình
+                            td= dtb
+                            td 100%
+                            td= dtb
+
+    .terminal.result-terminal
+        p > DATA VALIDATION: SUCCESS
+        p > WEIGHTED CALCULATION: SUCCESS
+        p > AVERAGE SCORE: #{dtb}
+        p > CLASSIFICATION: #{loai}
+        p > PROCESS COMPLETED_
+
+    .bottom-actions
+        a.btn(href="/") ↻ PHÂN TÍCH ĐIỂM MỚI
