@@ -1,0 +1,287 @@
+<%- include('partials/header') %>
+
+    <section class="hero">
+
+        <div class="hero-content">
+
+            <span class="eyebrow">
+            🌿 GREEN LIBRARY SYSTEM
+        </span>
+
+            <h2>Gieo tri thức,<br>nuôi dưỡng tương lai.</h2>
+
+            <p>
+                Quản lý kho sách dễ dàng, khám phá tri thức và xây dựng một không gian đọc xanh.
+            </p>
+
+            <a href="/books/add" class="btn btn-light">
+            ＋ Thêm sách mới
+        </a>
+
+        </div>
+
+        <div class="hero-art">
+            <div class="sun"></div>
+            <div class="tree tree-one">🌿</div>
+            <div class="tree tree-two">🌱</div>
+            <div class="hero-books">📚</div>
+        </div>
+
+    </section>
+
+    <section class="stats-grid" id="statistics">
+
+        <article class="stat-card">
+            <div class="stat-icon green">📚</div>
+            <div>
+                <span>Tổng đầu sách</span>
+                <h3>
+                    <%= stats.totalBooks %>
+                </h3>
+                <small>Trong thư viện</small>
+            </div>
+        </article>
+
+        <article class="stat-card">
+            <div class="stat-icon blue">📖</div>
+            <div>
+                <span>Tổng số lượng</span>
+                <h3>
+                    <%= stats.totalQuantity %>
+                </h3>
+                <small>Quyển sách</small>
+            </div>
+        </article>
+
+        <article class="stat-card">
+            <div class="stat-icon orange">🗂️</div>
+            <div>
+                <span>Thể loại</span>
+                <h3>
+                    <%= stats.totalCategories %>
+                </h3>
+                <small>Nhóm sách</small>
+            </div>
+        </article>
+
+        <article class="stat-card">
+            <div class="stat-icon red">📦</div>
+            <div>
+                <span>Hết sách</span>
+                <h3>
+                    <%= stats.outOfStock %>
+                </h3>
+                <small>Cần bổ sung</small>
+            </div>
+        </article>
+
+    </section>
+
+    <% if (message) { %>
+
+        <div class="alert alert-success">
+            ✓
+            <%= message %>
+
+                <button type="button" class="close-alert">
+            ×
+        </button>
+        </div>
+
+        <% } %>
+
+            <section class="catalog">
+
+                <div class="section-heading">
+
+                    <div>
+                        <span class="eyebrow dark">
+                KHÁM PHÁ KHO SÁCH
+            </span>
+
+                        <h2>Danh mục sách</h2>
+
+                        <p>Tìm thấy
+                            <%= books.length %> đầu sách.</p>
+                    </div>
+
+                    <a class="btn btn-primary" href="/books/add">
+            ＋ Thêm sách
+        </a>
+
+                </div>
+
+                <form action="/books" method="GET" class="search-form">
+
+                    <div class="search-input">
+
+                        <span>⌕</span>
+
+                        <input type="text" name="keyword" placeholder="Tìm tên sách, mã sách, tác giả..." value="<%= keyword %>">
+
+                    </div>
+
+                    <select name="category">
+
+            <option value="">Tất cả thể loại</option>
+
+            <% for (const item of categories) { %>
+
+                <option value="<%= item %>"
+                    <%= category === item ? 'selected' : '' %>>
+                    <%= item %>
+                </option>
+
+            <% } %>
+
+        </select>
+
+                    <button class="btn btn-primary" type="submit">
+            Tìm kiếm
+        </button>
+
+                    <a class="btn btn-outline" href="/books">
+            Làm mới
+        </a>
+
+                </form>
+
+                <% if (books.length === 0) { %>
+
+                    <div class="empty-state">
+
+                        <div>📭</div>
+
+                        <h3>Không tìm thấy sách</h3>
+
+                        <p>Hãy thử từ khóa hoặc thể loại khác.</p>
+
+                        <a class="btn btn-primary" href="/books">
+                Xem tất cả sách
+            </a>
+
+                    </div>
+
+                    <% } else { %>
+
+                        <div class="book-grid">
+
+                            <% for (const book of books) { %>
+
+                                <article class="book-card">
+
+                                    <a href="/books/<%= book.id %>" class="book-image-container">
+
+                                        <% if (typeof bookImage === 'function' && bookImage(book.id)) { %>
+
+                                            <img src="<%= bookImage(book.id) %>" alt="<%= book.title %>" class="book-image" onerror="this.hidden=true; this.nextElementSibling.hidden=false;">
+
+                                            <div class="fallback-cover" hidden>
+
+                                                <div>📚</div>
+                                                <h3>
+                                                    <%= book.title %>
+                                                </h3>
+                                                <p>
+                                                    <%= book.author %>
+                                                </p>
+                                                <small>GREEN LIBRARY</small>
+
+                                            </div>
+
+                                            <% } else { %>
+
+                                                <div class="fallback-cover">
+
+                                                    <div>📚</div>
+                                                    <h3>
+                                                        <%= book.title %>
+                                                    </h3>
+                                                    <p>
+                                                        <%= book.author %>
+                                                    </p>
+                                                    <small>GREEN LIBRARY</small>
+
+                                                </div>
+
+                                                <% } %>
+
+                                    </a>
+
+                                    <div class="book-info">
+
+                                        <div class="book-meta">
+
+                                            <span class="book-code">
+                                <%= book.id %>
+                            </span>
+
+                                            <% if (book.quantity > 0) { %>
+
+                                                <span class="stock-badge available">
+                                    Còn sách
+                                </span>
+
+                                                <% } else { %>
+
+                                                    <span class="stock-badge unavailable">
+                                    Hết sách
+                                </span>
+
+                                                    <% } %>
+
+                                        </div>
+
+                                        <h3 class="book-title">
+                                            <%= book.title %>
+                                        </h3>
+
+                                        <p class="book-author">
+                                            <%= book.author %>
+                                        </p>
+
+                                        <div class="book-details">
+
+                                            <span>📅 <%= book.year %></span>
+
+                                            <span>
+                                📚 <%= book.quantity %> quyển
+                            </span>
+
+                                        </div>
+
+                                        <div class="card-actions">
+
+                                            <a class="action-view" href="/books/<%= book.id %>">
+                                Chi tiết
+                            </a>
+
+                                            <a class="action-edit" href="/books/<%= book.id %>/edit">
+                                Sửa
+                            </a>
+
+                                            <form method="POST" action="/books/<%= book.id %>/delete" class="delete-form" data-title="<%= book.title %>">
+
+                                                <button type="submit" class="action-delete">
+
+                                    Xóa
+
+                                </button>
+
+                                            </form>
+
+                                        </div>
+
+                                    </div>
+
+                                </article>
+
+                                <% } %>
+
+                        </div>
+
+                        <% } %>
+
+            </section>
+
+            <%- include('partials/footer') %>

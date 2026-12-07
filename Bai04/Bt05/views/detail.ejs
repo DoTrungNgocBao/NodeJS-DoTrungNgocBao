@@ -1,0 +1,114 @@
+<%- include('partials/header') %>
+
+    <div class="detail-toolbar">
+
+        <a href="/books" class="btn btn-outline">
+        ← Quay lại danh sách
+    </a>
+
+    </div>
+
+    <section class="detail-panel">
+
+        <div class="detail-cover <%= coverClass(book.category) %>">
+
+            <span><%= book.category %></span>
+
+            <div class="detail-decoration">❦</div>
+
+            <h2>
+                <%= book.title %>
+            </h2>
+
+            <div class="cover-line"></div>
+
+            <p>
+                <%= book.author %>
+            </p>
+
+            <small>GREEN LIBRARY COLLECTION</small>
+
+        </div>
+
+        <div class="detail-info">
+
+            <span class="eyebrow dark">
+            GREEN LIBRARY COLLECTION
+        </span>
+
+            <h2>
+                <%= book.title %>
+            </h2>
+
+            <p class="detail-author">
+                Tác giả:
+                <%= book.author %>
+            </p>
+
+            <span class="stock-badge <%= book.quantity > 0 ? 'available' : 'unavailable' %>">
+
+            <%= book.quantity > 0
+                ? 'Đang có trong thư viện'
+                : 'Hiện đã hết sách' %>
+
+        </span>
+
+            <div class="detail-table">
+
+                <div>
+                    <span>Mã sách</span>
+                    <strong><%= book.id %></strong>
+                </div>
+
+                <div>
+                    <span>Tên sách</span>
+                    <strong><%= book.title %></strong>
+                </div>
+
+                <div>
+                    <span>Tác giả</span>
+                    <strong><%= book.author %></strong>
+                </div>
+
+                <div>
+                    <span>Thể loại</span>
+                    <strong><%= book.category %></strong>
+                </div>
+
+                <div>
+                    <span>Năm xuất bản</span>
+                    <strong><%= book.year %></strong>
+                </div>
+
+                <div>
+                    <span>Số lượng hiện có</span>
+                    <strong><%= book.quantity %> quyển</strong>
+                </div>
+
+            </div>
+
+            <div class="detail-actions">
+
+                <a class="btn btn-primary" href="/books/<%= book.id %>/edit">
+
+                Chỉnh sửa sách
+
+            </a>
+
+                <form method="POST" action="/books/<%= book.id %>/delete" class="delete-form" data-title="<%= book.title %>">
+
+                    <button class="btn btn-danger" type="submit">
+
+                    Xóa sách
+
+                </button>
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <%- include('partials/footer') %>

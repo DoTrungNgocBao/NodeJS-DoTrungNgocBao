@@ -1,0 +1,27 @@
+<%- include('partials/header') %>
+
+    <section class="error-page">
+
+        <div class="error-symbol">🍃</div>
+
+        <span class="error-number">
+        <%= status %>
+    </span>
+
+        <h2>
+            <%= status === 404
+            ? 'Không tìm thấy nội dung'
+            : 'Đã xảy ra lỗi' %>
+        </h2>
+
+        <p>
+            <%= message %>
+        </p>
+
+        <a class="btn btn-primary" href="/books">
+        ← Trở về thư viện
+    </a>
+
+    </section>
+
+    <%- include('partials/footer') %>

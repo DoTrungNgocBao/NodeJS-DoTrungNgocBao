@@ -1,0 +1,127 @@
+<% if (errors.length > 0) { %>
+
+    <div class="alert alert-error">
+
+        <strong>Vui lòng kiểm tra lại thông tin:</strong>
+
+        <ul>
+            <% for (const error of errors) { %>
+
+                <li>
+                    <%= error %>
+                </li>
+
+                <% } %>
+        </ul>
+
+    </div>
+
+    <% } %>
+
+        <form action="<%= action %>" method="POST" class="book-form">
+
+            <div class="form-grid">
+
+                <!-- MÃ SÁCH -->
+
+                <div class="form-group">
+
+                    <label for="id">Mã sách *</label>
+
+                    <% if (isEdit) { %>
+
+                        <input id="id" name="id" type="text" value="<%= book.id %>" readonly required>
+
+                        <% } else { %>
+
+                            <input id="id" name="id" type="text" maxlength="20" placeholder="Ví dụ: S013" value="<%= book.id || '' %>" required>
+
+                            <% } %>
+
+                                <small>
+                Mỗi quyển sách có một mã riêng.
+            </small>
+
+                </div>
+
+                <!-- TÊN SÁCH -->
+
+                <div class="form-group">
+
+                    <label for="title">Tên sách *</label>
+
+                    <input id="title" name="title" type="text" maxlength="150" placeholder="Nhập tên sách" value="<%= book.title || '' %>" required>
+
+                </div>
+
+                <!-- TÁC GIẢ -->
+
+                <div class="form-group">
+
+                    <label for="author">Tác giả *</label>
+
+                    <input id="author" name="author" type="text" maxlength="100" placeholder="Nhập tên tác giả" value="<%= book.author || '' %>" required>
+
+                </div>
+
+                <!-- THỂ LOẠI -->
+
+                <div class="form-group">
+
+                    <label for="category">Thể loại *</label>
+
+                    <input id="category" name="category" type="text" list="category-list" maxlength="60" placeholder="Chọn hoặc nhập thể loại" value="<%= book.category || '' %>" required>
+
+                    <datalist id="category-list">
+
+                <% for (const item of categories) { %>
+
+                    <option value="<%= item %>"></option>
+
+                <% } %>
+
+            </datalist>
+
+                </div>
+
+                <!-- NĂM XUẤT BẢN -->
+
+                <div class="form-group">
+
+                    <label for="year">Năm xuất bản *</label>
+
+                    <input id="year" name="year" type="number" min="1" max="<%= new Date().getFullYear() %>" step="1" placeholder="2024" value="<%= book.year %>" required>
+
+                </div>
+
+                <!-- SỐ LƯỢNG -->
+
+                <div class="form-group">
+
+                    <label for="quantity">Số lượng *</label>
+
+                    <input id="quantity" name="quantity" type="number" min="0" step="1" placeholder="10" value="<%= book.quantity %>" required>
+
+                </div>
+
+            </div>
+
+            <!-- NÚT CHỨC NĂNG -->
+
+            <div class="form-actions">
+
+                <a href="/books" class="btn btn-outline">
+
+            ← Quay lại
+
+        </a>
+
+                <button type="submit" class="btn btn-primary">
+
+            ✓ <%= submitText %>
+
+        </button>
+
+            </div>
+
+        </form>

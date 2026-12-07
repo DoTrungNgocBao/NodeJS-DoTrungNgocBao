@@ -1,0 +1,98 @@
+[
+  {
+    "id": "S001",
+    "title": "Dế Mèn Phiêu Lưu Ký",
+    "author": "Tô Hoài",
+    "category": "Văn học",
+    "year": 1941,
+    "quantity": 15
+  },
+  {
+    "id": "S002",
+    "title": "Mắt Biếc",
+    "author": "Nguyễn Nhật Ánh",
+    "category": "Tiểu thuyết",
+    "year": 1990,
+    "quantity": 12
+  },
+  {
+    "id": "S003",
+    "title": "Tôi Thấy Hoa Vàng Trên Cỏ Xanh",
+    "author": "Nguyễn Nhật Ánh",
+    "category": "Văn học",
+    "year": 2010,
+    "quantity": 20
+  },
+  {
+    "id": "S004",
+    "title": "Cho Tôi Xin Một Vé Đi Tuổi Thơ",
+    "author": "Nguyễn Nhật Ánh",
+    "category": "Văn học",
+    "year": 2008,
+    "quantity": 18
+  },
+  {
+    "id": "S005",
+    "title": "Nhà Giả Kim",
+    "author": "Paulo Coelho",
+    "category": "Tiểu thuyết",
+    "year": 1988,
+    "quantity": 10
+  },
+  {
+    "id": "S006",
+    "title": "Đắc Nhân Tâm",
+    "author": "Dale Carnegie",
+    "category": "Kỹ năng sống",
+    "year": 1936,
+    "quantity": 25
+  },
+  {
+    "id": "S007",
+    "title": "Tuổi Trẻ Đáng Giá Bao Nhiêu",
+    "author": "Rosie Nguyễn",
+    "category": "Kỹ năng sống",
+    "year": 2016,
+    "quantity": 16
+  },
+  {
+    "id": "S008",
+    "title": "Hoàng Tử Bé",
+    "author": "Antoine de Saint-Exupéry",
+    "category": "Văn học",
+    "year": 1943,
+    "quantity": 8
+  },
+  {
+    "id": "S009",
+    "title": "Clean Code",
+    "author": "Robert C. Martin",
+    "category": "Công nghệ",
+    "year": 2008,
+    "quantity": 9
+  },
+  {
+    "id": "S010",
+    "title": "JavaScript: The Good Parts",
+    "author": "Douglas Crockford",
+    "category": "Công nghệ",
+    "year": 2008,
+    "quantity": 7
+  },
+  {
+    "id": "S011",
+    "title": "Lược Sử Thời Gian",
+    "author": "Stephen Hawking",
+    "category": "Khoa học",
+    "year": 1988,
+    "quantity": 11
+  },
+  {
+    "id": "S012",
+    "title": "Không Gia Đình",
+    "author": "Hector Malot",
+    "category": "Tiểu thuyết",
+    "year": 1878,
+    "quantity": 0
+  }
+]

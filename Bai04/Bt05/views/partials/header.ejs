@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>
+        <%= pageTitle %> | Green Library</title>
+
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+
+<body>
+
+    <div class="app-layout">
+
+        <aside class="sidebar">
+
+            <a href="/books" class="brand">
+                <div class="brand-icon">🌿</div>
+
+                <div>
+                    <h2>GREEN</h2>
+                    <span>LIBRARY</span>
+                </div>
+            </a>
+
+            <div class="sidebar-caption">
+                KHÔNG GIAN TRI THỨC
+            </div>
+
+            <div class="nav-label">QUẢN LÝ THƯ VIỆN</div>
+
+            <nav class="navigation">
+
+                <a href="/books" class="<%= active === 'books' ? 'active' : '' %>">
+                    <span>▦</span> Danh sách sách
+                </a>
+
+                <a href="/books/add" class="<%= active === 'add' ? 'active' : '' %>">
+                    <span>＋</span> Thêm sách mới
+                </a>
+
+                <a href="/books#statistics">
+                    <span>▥</span> Thống kê
+                </a>
+
+            </nav>
+
+            <div class="sidebar-quote">
+                <div class="quote-icon">🌱</div>
+
+                <p>
+                    Mỗi trang sách là một hạt giống cho tâm hồn và tri thức.
+                </p>
+            </div>
+
+            <div class="sidebar-bottom">
+
+                <div class="avatar">NB</div>
+
+                <div>
+                    <strong><%= studentName %></strong>
+                    <small>Quản lý thư viện</small>
+                </div>
+
+            </div>
+
+        </aside>
+
+        <main class="main-content">
+
+            <header class="topbar">
+
+                <div>
+                    <div class="breadcrumb">
+                        Green Library /
+                        <%= pageTitle %>
+                    </div>
+
+                    <h1>
+                        <%= pageTitle %>
+                    </h1>
+                </div>
+
+                <div class="system-status">
+                    <span class="status-dot"></span> Hệ thống hoạt động
+                </div>
+
+            </header>

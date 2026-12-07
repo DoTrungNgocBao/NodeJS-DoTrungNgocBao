@@ -1,0 +1,43 @@
+<%- include('partials/header') %>
+
+    <section class="page-banner">
+
+        <span class="eyebrow dark">
+        GIEO THÊM TRI THỨC
+    </span>
+
+        <h2>Thêm quyển sách mới</h2>
+
+        <p>
+            Bổ sung những quyển sách hay vào kho sách Green Library.
+        </p>
+
+    </section>
+
+    <section class="form-panel">
+
+        <div class="panel-heading">
+
+            <span class="panel-icon">📗</span>
+
+            <div>
+
+                <h2>Thông tin sách</h2>
+
+                <p>
+                    Vui lòng nhập đầy đủ các trường bắt buộc.
+                </p>
+
+            </div>
+
+        </div>
+
+        <%- include('partials/form', {
+        action: '/books/add',
+        submitText: 'Lưu sách mới',
+        isEdit: false
+    }) %>
+
+    </section>
+
+    <%- include('partials/footer') %>

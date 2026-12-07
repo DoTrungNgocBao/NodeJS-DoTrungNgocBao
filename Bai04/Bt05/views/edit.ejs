@@ -1,0 +1,39 @@
+<%- include('partials/header') %>
+
+    <section class="page-banner">
+
+        <span class="eyebrow dark">
+        QUẢN LÝ TRI THỨC
+    </span>
+
+        <h2>Cập nhật thông tin sách</h2>
+
+        <p>
+            Chỉnh sửa thông tin của quyển sách
+            <strong><%= book.title %></strong>.
+        </p>
+
+    </section>
+
+    <section class="form-panel">
+
+        <div class="panel-heading">
+            <span class="panel-icon">✏️</span>
+
+            <div>
+                <h2>Chỉnh sửa sách</h2>
+                <p>Mã sách:
+                    <%= book.id %>
+                </p>
+            </div>
+        </div>
+
+        <%- include('partials/form', {
+        action: '/books/' + book.id + '/edit',
+        submitText: 'Lưu thay đổi',
+        isEdit: true
+    }) %>
+
+    </section>
+
+    <%- include('partials/footer') %>
