@@ -100,7 +100,8 @@ http://localhost:3000
 
 ### 6.4. Mã nguồn thiết kế giao diện CSS
 
-![StyleCSS](images/04_StyleCSS.png)
+<img width="499" height="380" alt="image" src="https://github.com/user-attachments/assets/e695b867-ca39-4534-923b-28eaf194a180" />
+
 
 ### 6.5. Khởi động Web Server
 
