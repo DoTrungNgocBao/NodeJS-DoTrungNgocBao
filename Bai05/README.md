@@ -7,6 +7,7 @@
 ## 1. Thông tin sinh viên
 
 - **Họ và tên:** Đỗ Trung Ngọc Bảo
+-  **Mã SV** CDCNTT18A05
 - **Lớp:** CD-CNTT18A
 - **Môn học:** NodeJS
 - **Tên ứng dụng:** CYBER TASK 2077
