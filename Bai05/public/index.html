@@ -1,0 +1,224 @@
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+        content="width=device-width, initial-scale=1.0">
+    <title>CYBER TASK 2077</title>
+    <link rel="stylesheet" href="/style.css">
+    <script src="/script.js" defer></script>
+</head>
+<body>
+
+    <aside class="sidebar">
+        <div class="logo">◈ CYBER<span>TASK</span></div>
+        <p class="muted">SYSTEM VERSION // 2077</p>
+
+        <small>CONTROL PANEL</small>
+
+        <a href="#dashboard">◈ Tổng quan</a>
+        <a href="#tasks">▤ Công việc</a>
+        <a href="#console">⌘ API Console</a>
+        <a href="/api/tasks" target="_blank">◉ JSON Database</a>
+        <a href="/api/health" target="_blank">● System Health</a>
+
+        <div class="author">
+            <div id="connection">● CONNECTING...</div>
+            <small>DEVELOPED BY</small>
+            <h4>Đỗ Trung Ngọc Bảo</h4>
+            <p>CD-CNTT18A05</p>
+        </div>
+    </aside>
+
+    <main>
+
+        <header>
+            <span>PERSONAL WORKSPACE / DASHBOARD</span>
+            <span id="clock"></span>
+        </header>
+
+        <section class="hero" id="dashboard">
+            <div>
+                <small>◈ PERSONAL PRODUCTIVITY SYSTEM</small>
+
+                <h1>COMMAND<br>
+                    <span>CENTER_2077</span>
+                </h1>
+
+                <p>Quản lý công việc. Làm chủ thời gian.</p>
+
+                <button class="primary" id="addTask">
+                    ＋ TẠO CÔNG VIỆC
+                </button>
+
+                <a class="button" href="/api/tasks"
+                    target="_blank">
+                    XEM API JSON
+                </a>
+            </div>
+
+            <div class="hero-art">
+                <div class="orbit"></div>
+                <div class="orbit second"></div>
+                <div class="orbit third"></div>
+                <div class="core">◈</div>
+            </div>
+        </section>
+
+        <section class="stats">
+
+            <article class="yellow">
+                <span>▤ TỔNG CÔNG VIỆC</span>
+                <strong id="total">00</strong>
+            </article>
+
+            <article class="orange">
+                <span>◷ ĐANG CHỜ</span>
+                <strong id="pending">00</strong>
+            </article>
+
+            <article class="cyan">
+                <span>↻ ĐANG THỰC HIỆN</span>
+                <strong id="progress">00</strong>
+            </article>
+
+            <article class="green">
+                <span>✓ HOÀN THÀNH</span>
+                <strong id="completed">00</strong>
+            </article>
+
+        </section>
+
+        <section class="panel">
+            <small>MISSION PROGRESS</small>
+
+            <div class="section-title">
+                <h2>Tiến độ công việc</h2>
+                <strong id="percent">0%</strong>
+            </div>
+
+            <div class="track">
+                <div id="bar"></div>
+            </div>
+
+            <p id="progressText" class="muted"></p>
+        </section>
+
+        <section id="tasks">
+            <small>01 // TASK DATABASE</small>
+
+            <div class="section-title">
+                <h2>Danh sách công việc</h2>
+                <button id="refresh">↻ Làm mới</button>
+            </div>
+
+            <div class="filters">
+                <input id="search"
+                    placeholder="⌕ Tìm kiếm công việc...">
+
+                <select id="statusFilter">
+                    <option value="">Tất cả trạng thái</option>
+                    <option value="pending">Đang chờ</option>
+                    <option value="in_progress">Đang làm</option>
+                    <option value="completed">Hoàn thành</option>
+                </select>
+
+                <select id="priorityFilter">
+                    <option value="">Tất cả ưu tiên</option>
+                    <option value="high">Ưu tiên cao</option>
+                    <option value="medium">Ưu tiên vừa</option>
+                    <option value="low">Ưu tiên thấp</option>
+                </select>
+
+                <button id="reset">Đặt lại</button>
+            </div>
+
+            <p class="muted" id="resultCount"></p>
+            <div id="taskList" class="task-grid"></div>
+        </section>
+
+        <section class="panel" id="console">
+            <small>02 // DEVELOPER TOOLS</small>
+
+            <div class="section-title">
+                <h2>RESTful API Console</h2>
+                <span id="httpCode">READY</span>
+            </div>
+
+            <div id="endpoint">API Response Monitor</div>
+            <pre id="output">Chưa có phản hồi.</pre>
+        </section>
+
+        <footer>
+            CYBER TASK 2077 © Đỗ Trung Ngọc Bảo
+            <br>NODE.JS / EXPRESS / MONGODB
+        </footer>
+    </main>
+
+    <dialog id="taskDialog">
+
+        <small>TASK EDITOR</small>
+        <h2 id="formTitle">Tạo công việc</h2>
+
+        <form id="taskForm">
+            <input type="hidden" id="taskId">
+
+            <label>01 // TIÊU ĐỀ</label>
+            <input id="title" required maxlength="120"
+                placeholder="Nhập tiêu đề">
+
+            <label>02 // MÔ TẢ</label>
+            <textarea id="description" rows="4"
+                maxlength="2000"
+                placeholder="Nội dung công việc"></textarea>
+
+            <label>03 // THỜI HẠN</label>
+            <input type="date" id="deadline" required>
+
+            <label>04 // MỨC ĐỘ ƯU TIÊN</label>
+            <select id="priority">
+                <option value="low">Thấp</option>
+                <option value="medium" selected>Trung bình</option>
+                <option value="high">Cao</option>
+            </select>
+
+            <label>05 // TRẠNG THÁI</label>
+            <select id="status">
+                <option value="pending">Đang chờ</option>
+                <option value="in_progress">Đang thực hiện</option>
+                <option value="completed">Hoàn thành</option>
+            </select>
+
+            <button type="submit" class="primary full"
+                id="saveTask">
+                ✓ LƯU CÔNG VIỆC
+            </button>
+
+            <button type="button" class="full"
+                id="cancelForm">HỦY</button>
+        </form>
+    </dialog>
+
+    <dialog id="detailDialog">
+        <small>MISSION PROFILE</small>
+        <h2>CHI TIẾT CÔNG VIỆC</h2>
+        <div id="detailContent"></div>
+        <button class="full" id="closeDetail">ĐÓNG</button>
+    </dialog>
+
+    <dialog id="deleteDialog">
+        <h2>XÁC NHẬN XÓA</h2>
+        <p id="deleteMessage"></p>
+
+        <button class="danger full" id="confirmDelete">
+            XÁC NHẬN XÓA
+        </button>
+
+        <button class="full" id="cancelDelete">HỦY</button>
+    </dialog>
+
+    <div id="toast" role="status"></div>
+
+</body>
+</html>
